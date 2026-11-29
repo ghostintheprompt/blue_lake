@@ -42,3 +42,61 @@
     linear-gradient(90deg, rgba(16, 185, 129, 0.05), rgba(59, 130, 246, 0.03));
   background-size: 100% 3px, 6px 100%;
 }
+
+/* Slow wax currents stay behind the studio deck and never intercept input. */
+.lava-lamp {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #020b0b;
+}
+
+.lava-lamp__wax {
+  position: absolute;
+  inset: -8%;
+  filter: blur(24px) contrast(5);
+  background: #041111;
+  opacity: 0.64;
+}
+
+.lava-lamp__wax span {
+  position: absolute;
+  bottom: -25%;
+  width: clamp(220px, 32vw, 600px);
+  aspect-ratio: 0.8;
+  border-radius: 46% 54% 62% 38% / 58% 36% 64% 42%;
+  background: #35b89b;
+  animation: lava-rise 34s ease-in-out infinite alternate;
+}
+
+.lava-lamp__wax span:nth-child(1) { left: -8%; animation-delay: -19s; }
+.lava-lamp__wax span:nth-child(2) { left: 23%; width: 26vw; min-width: 180px; background: #326db5; animation-duration: 43s; animation-delay: -31s; }
+.lava-lamp__wax span:nth-child(3) { right: -5%; animation-duration: 39s; animation-delay: -9s; }
+.lava-lamp__wax span:nth-child(4) { left: 8%; bottom: 58%; width: 21vw; min-width: 160px; background: #39b99c; animation: lava-drift 29s ease-in-out infinite alternate; }
+.lava-lamp__wax span:nth-child(5) { right: 24%; bottom: 48%; width: 18vw; min-width: 140px; background: #326bb1; animation: lava-drift 37s -17s ease-in-out infinite alternate-reverse; }
+
+.lava-lamp__shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 35%, transparent, rgba(0, 0, 0, 0.5) 85%), linear-gradient(rgba(2, 7, 7, 0.35), rgba(2, 7, 7, 0.55));
+}
+
+@keyframes lava-rise {
+  0% { transform: translate3d(0, 8vh, 0) scale(1.05, 0.82) rotate(-12deg); }
+  50% { transform: translate3d(5vw, -33vh, 0) scale(0.86, 1.18) rotate(16deg); }
+  100% { transform: translate3d(-3vw, -78vh, 0) scale(1.12, 0.9) rotate(-8deg); }
+}
+
+@keyframes lava-drift {
+  from { transform: translate3d(-3vw, -8vh, 0) scale(0.8, 1.2) rotate(-18deg); }
+  to { transform: translate3d(9vw, 35vh, 0) scale(1.2, 0.82) rotate(28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lava-lamp__wax span { animation: none; }
+  .lava-lamp__wax span:nth-child(1) { bottom: 10%; }
+  .lava-lamp__wax span:nth-child(2) { bottom: 35%; }
+  .lava-lamp__wax span:nth-child(3) { bottom: 5%; }
+}

@@ -296,7 +296,12 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#050706] font-sans text-slate-100 selection:bg-emerald-400 selection:text-black">
       <div className="studio-scanline" />
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_20%_10%,rgba(16,185,129,0.12),transparent_26%),linear-gradient(135deg,rgba(59,130,246,0.08),transparent_38%)]" />
+      <div className="lava-lamp" aria-hidden="true">
+        <div className="lava-lamp__wax">
+          <span /><span /><span /><span /><span />
+        </div>
+        <div className="lava-lamp__shade" />
+      </div>
 
       <nav className="relative z-20 border-b border-emerald-400/15 bg-black/80 px-5 py-4 backdrop-blur-xl md:px-8">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
